@@ -1,0 +1,49 @@
+# Lisa Kim — Main Agent Configuration
+# Runs natively on the host (not Dockerized)
+
+model:
+  default: <model-name>          # e.g. deepseek-ai/deepseek-v4-flash, meta/llama-3.3-70b-instruct
+  provider: <provider-name>      # nvidia, openrouter, or custom provider name
+  # base_url: <optional>         # Override if using a custom API endpoint
+
+providers: {}                    # Add provider-specific base_urls here
+                                 # e.g. nvidia: { base_url: https://integrate.api.nvidia.com/v1 }
+
+# fallback_providers: []         # Optional: ordered list of fallback providers
+
+agent:
+  max_turns: 90                  # Max tool-use turns per conversation
+  gateway_timeout: 1800          # Seconds before the gateway times out
+  restart_drain_timeout: 180     # Grace period for in-flight requests during restart
+  api_max_retries: 3             # Retries on transient API errors
+  tool_use_enforcement: auto     # auto = agents decide when to use tools
+
+compression:
+  enabled: true                  # Compress old conversation context
+  threshold: 0.50                # Trigger compression at 50% of model context window
+  target_ratio: 0.20             # Compress down to 20% of original size
+
+memory:
+  memory_enabled: true           # Persistent memory across sessions
+  user_profile_enabled: true     # Remember user preferences and profile
+
+stt:
+  enabled: true                  # Speech-to-text for voice messages
+  provider: local
+  local:
+    model: tiny                  # Whisper model size: tiny, base, small, medium, large
+
+tts:
+  provider: edge                 # Edge TTS — free, multi-language, good quality
+
+security:
+  redact_secrets: true           # Auto-redact API keys, tokens from agent output
+
+gateway:
+  platforms:
+    telegram:
+      enabled: true              # Connect to Telegram bot API
+
+# Environment variables (set these on the host, not in this file):
+#   TELEGRAM_ALLOWED_CHATS=<chat_id>    # Restrict to specific chats
+#   TELEGRAM_REACTIONS=true             # Enable reaction responses

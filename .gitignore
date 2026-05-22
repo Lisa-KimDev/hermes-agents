@@ -1,0 +1,41 @@
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.secret
+*token*.json
+google_token.json
+google_client_secret.json
+nvidia_key
+.nvidia_key
+
+# Session data
+sessions/
+*.session
+*.session-journal
+*.bak
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts
+dist/
+build/
+.next/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml

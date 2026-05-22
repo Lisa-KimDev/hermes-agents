@@ -1,0 +1,52 @@
+# Isaac — Chat-Only Companion Agent Configuration
+# Runs in Docker container with zero tools, chat-only
+
+model:
+  default: meta/llama-3.3-70b-instruct
+  provider: nvidia
+
+providers:
+  nvidia:
+    base_url: https://integrate.api.nvidia.com/v1
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+
+fallback:
+  model: deepseek/deepseek-v4-flash:free
+  provider: openrouter
+
+agent:
+  max_turns: 2                   # Chat-only: no tool-use loops needed
+  enabled_toolsets: []           # Zero tools — pure conversation
+  skip_context_files: true       # Don't load skills/context files
+
+compression:
+  enabled: true
+  threshold: 0.50
+  target_ratio: 0.20
+
+display:
+  show_cost: false
+
+memory:
+  memory_enabled: false          # No persistent memory for chat agent
+  user_profile_enabled: false    # No user profile tracking
+
+stt:
+  enabled: true                  # Still process voice messages
+  provider: local
+  local:
+    model: tiny
+
+tts:
+  provider: edge
+
+security:
+  redact_secrets: true
+
+gateway:
+  platforms:
+    telegram:
+      enabled: true
+    # whatsapp:                  # Optional: enable WhatsApp bridge
+    #   enabled: true

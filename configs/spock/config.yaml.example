@@ -1,0 +1,56 @@
+# Spock — Crypto Specialist Agent Configuration
+# Runs in Docker container with terminal, file, and browser tools
+
+model:
+  default: deepseek-ai/deepseek-v4-flash
+  provider: nvidia
+
+providers:
+  nvidia:
+    base_url: https://integrate.api.nvidia.com/v1
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+
+fallback:
+  model: deepseek/deepseek-v4-flash:free
+  provider: openrouter
+
+agent:
+  max_turns: 45                  # Balanced for long tasks without context bloat
+  enabled_toolsets:
+    - terminal                   # Shell commands, builds, scripts
+    - file                       # Read, write, search, patch files
+    - browser                    # Web navigation and interaction
+
+terminal:
+  backend: local                 # Direct shell access inside the container
+  timeout: 180                   # 3-minute timeout for long-running commands
+
+compression:
+  enabled: true
+  threshold: 0.50                # Compress at 50% context fill
+  target_ratio: 0.20             # Compress to 20%
+
+display:
+  show_cost: false               # Set true if tracking API costs
+
+memory:
+  memory_enabled: true           # Remember past interactions
+  user_profile_enabled: true     # Remember user preferences
+
+stt:
+  enabled: true
+  provider: local
+  local:
+    model: tiny                  # Fast, low-resource Whisper model
+
+tts:
+  provider: edge                 # Free text-to-speech
+
+security:
+  redact_secrets: true           # Never expose API keys or tokens
+
+gateway:
+  platforms:
+    telegram:
+      enabled: true
